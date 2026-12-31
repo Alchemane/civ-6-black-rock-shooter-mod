@@ -1,113 +1,63 @@
--- BRS_Two_Worlds
--- Author: Sanakan
--- DateCreated: 12/31/2023 10:29:30 AM
---------------------------------------------------------------
-print("BRS_Two_Worlds.lua has loaded.")
-local DEBUG_MODE = false -- set true to print to Lua.log, or don't.
+-- Two worlds.
+local CIVILIZATION = "CIVILIZATION_SGA_BRS"
+local PROPERTY = "TWO_WORLDS_COMBAT"
+local MAX_STRENGTH = 5
+local lastNotification = {}
 
-ExposedMembers.BRS_Table = {}
-local TWO_WORLDS_BONUS_STRENGTH = 1
+ExposedMembers.BRS_Table = ExposedMembers.BRS_Table or {}
 
--- Utility function for debug printing
-local function debugPrint(debug)
-    if DEBUG_MODE then
-        print(debug)
-    end
+local function GetBRSPlayer(id)
+    local config = id and PlayerConfigurations[id]
+    if config and config:GetCivilizationTypeName() == CIVILIZATION then return Players[id] end
 end
 
-function IsBlackRockShooter(player)
-    local civType = PlayerConfigurations[player:GetID()]:GetCivilizationTypeName()
-    debugPrint("IsBlackRockShooter - Checking Civilization Type for Player ID:", player:GetID(), "Civilization Type:", civType)
-    return civType == 'CIVILIZATION_SGA_BRS'
-end
-
-function OnTurnBegin()
-    debugPrint("OnTurnBegin - Turn has begun")
-    local players = Game.GetPlayers()
-    for i, player in ipairs(players) do
-        debugPrint("OnTurnBegin - Checking Player ID:", player:GetID())
-        if player:IsMajor() and player:IsAlive() and IsBlackRockShooter(player) then
-            debugPrint("OnTurnBegin - Updating Two Worlds for Player ID:", player:GetID())
-            UpdateTwoWorlds(player)
+local function Refresh(id, shouldNotify, removedUnitID)
+    local player = GetBRSPlayer(id)
+    if not player then return end
+    local diplomacy = player:GetDiplomacy()
+    local homeUnits = 0
+    local enemyUnits = {}
+    for _, unit in player:GetUnits():Members() do
+        local info = GameInfo.Units[unit:GetType()]
+        if unit:GetID() ~= removedUnitID and info and (info.Combat > 0 or info.RangedCombat > 0 or info.Bombard > 0) then
+            local plot = Map.GetPlot(unit:GetX(), unit:GetY())
+            local owner = plot and plot:GetOwner() or -1
+            if owner == id then
+                homeUnits = homeUnits + 1
+            elseif owner >= 0 and diplomacy:IsAtWarWith(owner) then
+                enemyUnits[unit:GetID()] = true
+            end
         end
     end
-end
 
-function UpdateTwoWorlds(player)
-    local playerID = player:GetID()
-    debugPrint("UpdateTwoWorlds - Player ID:", playerID)
-    local unitsInHomeTerritoryIDs, unitsInEnemyTerritoryIDs = CountUnitsByTerritory(player)
-    local bonusApplied = false
-
-    debugPrint("UpdateTwoWorlds - Applying/Removing Two Worlds Bonus for Player ID:", playerID)
-    for _, unitID in ipairs(unitsInEnemyTerritoryIDs) do
-        local unit = player:GetUnits():FindID(unitID)
-        ApplyTwoWorlds(unit, #unitsInHomeTerritoryIDs)
-        bonusApplied = true
-    end
-    for _, unitID in ipairs(unitsInHomeTerritoryIDs) do
-        local unit = player:GetUnits():FindID(unitID)
-        RemoveTwoWorlds(unit)
-    end
-    if bonusApplied and playerID == Game.GetLocalPlayer() then
-        local bonusAmount = #unitsInHomeTerritoryIDs * TWO_WORLDS_BONUS_STRENGTH
-        debugPrint("UpdateTwoWorlds - Sending Notification for Player ID:", playerID, "Bonus Amount:", bonusAmount)
-        ExposedMembers.BRS_Table.SendTwoWorldsNotification(playerID, bonusAmount)
-    end
-end
-
-function CountUnitsByTerritory(player)
-    local unitsInHomeTerritory = {}
-    local unitsInEnemyTerritory = {}
-    local playerID = player:GetID()
-    debugPrint("CountUnitsByTerritory - Counting units for Player ID:", playerID)
-    for i, unit in player:GetUnits():Members() do
-        if IsUnitInOwnerTerritory(unit) and unit:GetCombat() > 0 then
-            table.insert(unitsInHomeTerritory, unit:GetID())
-        elseif IsUnitInEnemyTerritory(unit, playerID) then
-            table.insert(unitsInEnemyTerritory, unit:GetID())
+    local bonus = math.min(homeUnits, MAX_STRENGTH)
+    for _, unit in player:GetUnits():Members() do
+        if unit:GetID() ~= removedUnitID then
+            local strength = enemyUnits[unit:GetID()] and bonus or 0
+            if unit:GetProperty(PROPERTY) ~= strength then unit:SetProperty(PROPERTY, strength) end
         end
     end
-    debugPrint("CountUnitsByTerritory - Units in Home Territory:", #unitsInHomeTerritory, "Units in Enemy Territory:", #unitsInEnemyTerritory)
-    return unitsInHomeTerritory, unitsInEnemyTerritory
-end
 
-function IsUnitInOwnerTerritory(unit)
-    local unitX, unitY = unit:GetX(), unit:GetY()
-    local plot = Map.GetPlot(unitX, unitY)
-    local isOwner = plot and plot:GetOwner() == unit:GetOwner()
-	debugPrint("IsUnitInOwnerTerritory - Unit ID:", unit:GetID(), "Is Owner:", isOwner)
-    return isOwner
-end
-
-function IsUnitInEnemyTerritory(unit, playerID)
-    local unitX, unitY = unit:GetX(), unit:GetY()
-    local plot = Map.GetPlot(unitX, unitY)
-    if plot then
-        local plotOwner = plot:GetOwner()
-        local isInEnemyTerritory = plotOwner ~= -1 and plotOwner ~= playerID and Players[playerID]:GetDiplomacy():IsAtWarWith(plotOwner)
-		debugPrint("IsUnitInEnemyTerritory - Unit ID:", unit:GetID(), "Is in Enemy Territory:", isInEnemyTerritory)
-        return isInEnemyTerritory
-    end
-    return false
-end
-
-function ApplyTwoWorlds(unit, bonusAmount)
-    local currentBonus = unit:GetProperty('TWO_WORLDS_COMBAT') or 0
-	local newBonus = bonusAmount * TWO_WORLDS_BONUS_STRENGTH
-	if currentBonus ~= newBonus then
-        unit:SetProperty('TWO_WORLDS_COMBAT', newBonus)
-        debugPrint("ApplyTwoWorlds - Bonus updated for Unit ID:", unit:GetID(), "New Bonus Value:", newBonus)
-    else
-        debugPrint("ApplyTwoWorlds - No change in bonus for Unit ID:", unit:GetID())
+    local send = ExposedMembers.BRS_Table.SendTwoWorldsNotification
+    local turn = Game.GetCurrentGameTurn()
+    if shouldNotify and send and player:IsHuman() and bonus > 0 and next(enemyUnits) and lastNotification[id] ~= turn then
+        lastNotification[id] = turn
+        send(id, bonus)
     end
 end
 
-function RemoveTwoWorlds(unit)
-    local currentBonus = unit:GetProperty('TWO_WORLDS_COMBAT') or 0
-    unit:SetProperty('TWO_WORLDS_COMBAT', 0)
-    local newBonus = unit:GetProperty('TWO_WORLDS_COMBAT') or 0
-	debugPrint("RemoveTwoWorlds - Unit ID:", unit:GetID(), "Bonus After Removal:", newBonus)
+local function OnUnitChanged(id) Refresh(id, false) end
+local function OnDiplomacyChanged(first, second)
+    OnUnitChanged(first)
+    OnUnitChanged(second)
 end
 
-Events.TurnBegin.Add(OnTurnBegin)
+Events.PlayerTurnActivated.Add(function(id) Refresh(id, true) end)
+Events.UnitMoveComplete.Add(OnUnitChanged)
+Events.UnitAddedToMap.Add(OnUnitChanged)
+Events.UnitRemovedFromMap.Add(function(id, unitID) Refresh(id, false, unitID) end)
+Events.DiplomacyDeclareWar.Add(OnDiplomacyChanged)
+Events.DiplomacyMakePeace.Add(OnDiplomacyChanged)
+if Events.UnitTeleported then Events.UnitTeleported.Add(OnUnitChanged) end
+if GameEvents and GameEvents.CityConquered then GameEvents.CityConquered.Add(OnDiplomacyChanged) end
+for _, player in ipairs(PlayerManager.GetAliveMajors()) do OnUnitChanged(player:GetID()) end

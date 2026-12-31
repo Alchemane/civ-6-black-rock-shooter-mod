@@ -1,94 +1,127 @@
--- BRS_Burning_Eye
--- Author: Sanakan
--- DateCreated: 12/29/2023 12:09:06 PM
---------------------------------------------------------------
-print("BRS_BurningEye.lua has loaded.")
-local DEBUG_MODE = false -- set true to print to Lua.log, or don't.
+-- Burning eye.
+local LEADER = "LEADER_SGA_BRS"
+local DURATION = "BRS_BURNING_DURATION"
+local EXTENSIONS = "BRS_BURNING_EXTENSIONS"
+local LAST_TURN = "BRS_BURNING_LAST_TURN"
+local COMBAT = 5
+local MOVEMENT = 1
+local MAX_EXTENSIONS = 2
+local lastNotification = {}
 
-ExposedMembers.BRS_Table = {}
-local affectedPlayers = {}
-local BURNING_EYE_INITIAL_DURATION = 1
-local BURNING_EYE_BONUS_STRENGTH = 10
-local BURNING_EYE_BONUS_MOVEMENT = 1
+ExposedMembers.BRS_Table = ExposedMembers.BRS_Table or {}
 
--- Utility function for debug printing
-local function debugPrint(debug)
-    if DEBUG_MODE then
-        print(debug)
-    end
+local function GetBRSPlayer(id)
+    local config = id and PlayerConfigurations[id]
+    if config and config:GetLeaderTypeName() == LEADER then return Players[id] end
 end
 
-function PlayerHasBurningEye(playerID)
-    local playerConfig = PlayerConfigurations[playerID]
-    if playerConfig then
-        local leaderType = playerConfig:GetLeaderTypeName()
-        debugPrint("PlayerHasBurningEye - Checking Leader Type for Player ID:", playerID, "Leader Type:", leaderType)
-        return leaderType == 'LEADER_SGA_BRS'
+local function IsMajor(id)
+    local player = id and Players[id]
+    return player and player:IsMajor()
+end
+
+local function AtMajorWar(player)
+    local diplomacy = player:GetDiplomacy()
+    for _, rival in ipairs(PlayerManager.GetAliveMajors()) do
+        if rival:GetID() ~= player:GetID() and diplomacy:IsAtWarWith(rival:GetID()) then return true end
     end
-    debugPrint("PlayerHasBurningEye - Player configuration not found for Player ID:", playerID)
     return false
 end
 
-function OnDiplomacyDeclareWar(firstPlayerID, secondPlayerID)
-    debugPrint("OnDiplomacyDeclareWar - War declared. First Player ID:", firstPlayerID, "Second Player ID:", secondPlayerID)
-    if PlayerHasBurningEye(firstPlayerID) or PlayerHasBurningEye(secondPlayerID) then
-        local playerID = PlayerHasBurningEye(firstPlayerID) and firstPlayerID or secondPlayerID
-        debugPrint("OnDiplomacyDeclareWar - Applying Burning Eye. Player ID:", playerID)
-        ApplyBurningEye(playerID)
-        affectedPlayers[playerID] = BURNING_EYE_INITIAL_DURATION
-        ExposedMembers.BRS_Table.SendBurningEyeNotification(playerID, BURNING_EYE_BONUS_STRENGTH, BURNING_EYE_BONUS_MOVEMENT, affectedPlayers[playerID])
-    else
-        debugPrint("OnDiplomacyDeclareWar - Neither player has Burning Eye.")
+local function ApplyToUnit(unit, active)
+    local info = GameInfo.Units[unit:GetType()]
+    local combatUnit = info and (info.Combat > 0 or info.RangedCombat > 0 or info.Bombard > 0)
+    local combat = active and combatUnit and COMBAT or 0
+    local movement = active and combatUnit and MOVEMENT or 0
+    if unit:GetProperty("BURNING_EYE_COMBAT") ~= combat then unit:SetProperty("BURNING_EYE_COMBAT", combat) end
+    if unit:GetProperty("BURNING_EYE_MOVEMENT") ~= movement then unit:SetProperty("BURNING_EYE_MOVEMENT", movement) end
+end
+
+local function Sync(player)
+    local active = (player:GetProperty(DURATION) or 0) > 0
+    for _, unit in player:GetUnits():Members() do ApplyToUnit(unit, active) end
+end
+
+local function Notify(player)
+    local id = player:GetID()
+    local turn = Game.GetCurrentGameTurn()
+    local send = ExposedMembers.BRS_Table.SendBurningEyeNotification
+    local duration = player:GetProperty(DURATION) or 0
+    if send and player:IsHuman() and duration > 0 and lastNotification[id] ~= turn then
+        lastNotification[id] = turn
+        send(id, COMBAT, MOVEMENT, duration)
     end
 end
 
-function OnTurnBegin()
-    debugPrint("OnTurnBegin - Turn begin. Checking affected players for Burning Eye ability.")
-    for playerID, turnsRemaining in pairs(affectedPlayers) do
-        debugPrint("OnTurnBegin - Player ID:", playerID, "Turns remaining:", turnsRemaining)
-        if turnsRemaining < 1 then
-            debugPrint("OnTurnBegin - Reverting Burning Eye for Player ID:", playerID)
-            RevertBurningEye(playerID)
-            affectedPlayers[playerID] = nil
-        else
-            affectedPlayers[playerID] = turnsRemaining - 1
-			-- Send a notification every turn as long as the ability is active
-            ExposedMembers.BRS_Table.SendBurningEyeNotification(playerID, BURNING_EYE_BONUS_STRENGTH, BURNING_EYE_BONUS_MOVEMENT, affectedPlayers[playerID])
+local function Start(id, rivalID)
+    local player = GetBRSPlayer(id)
+    if not player or not IsMajor(rivalID) or (player:GetProperty(DURATION) or 0) > 0 then return end
+    player:SetProperty(DURATION, 1)
+    player:SetProperty(EXTENSIONS, 0)
+    player:SetProperty(LAST_TURN, Game.GetCurrentGameTurn())
+    Sync(player)
+    Notify(player)
+end
+
+local function CheckPeace(id)
+    local player = GetBRSPlayer(id)
+    if player and (player:GetProperty(DURATION) or 0) > 0 and not AtMajorWar(player) then
+        player:SetProperty(DURATION, 0)
+        Sync(player)
+    end
+end
+
+Events.DiplomacyDeclareWar.Add(function(first, second)
+    Start(first, second)
+    Start(second, first)
+end)
+
+Events.DiplomacyMakePeace.Add(function(first, second)
+    CheckPeace(first)
+    CheckPeace(second)
+end)
+
+Events.PlayerTurnActivated.Add(function(id)
+    local player = GetBRSPlayer(id)
+    if not player then return end
+    local duration = player:GetProperty(DURATION) or 0
+    if duration <= 0 then return end
+    local turn = Game.GetCurrentGameTurn()
+    if not AtMajorWar(player) then
+        player:SetProperty(DURATION, 0)
+        Sync(player)
+    elseif player:GetProperty(LAST_TURN) ~= turn then
+        player:SetProperty(LAST_TURN, turn)
+        player:SetProperty(DURATION, duration - 1)
+        Sync(player)
+        Notify(player)
+    end
+end)
+
+Events.UnitKilledInCombat.Add(function(killed, _, attacker)
+    local player = GetBRSPlayer(attacker)
+    if not player or attacker == killed or not IsMajor(killed) then return end
+    local duration = player:GetProperty(DURATION) or 0
+    local extensions = player:GetProperty(EXTENSIONS) or 0
+    if duration > 0 and extensions < MAX_EXTENSIONS and player:GetDiplomacy():IsAtWarWith(killed) then
+        player:SetProperty(DURATION, duration + 1)
+        player:SetProperty(EXTENSIONS, extensions + 1)
+    end
+end)
+
+Events.UnitAddedToMap.Add(function(id, unitID)
+    local player = GetBRSPlayer(id)
+    local unit = player and player:GetUnits():FindID(unitID)
+    if unit then ApplyToUnit(unit, (player:GetProperty(DURATION) or 0) > 0) end
+end)
+
+for _, player in ipairs(PlayerManager.GetAliveMajors()) do
+    if GetBRSPlayer(player:GetID()) then
+        local duration = player:GetProperty(DURATION) or 0
+        if duration > 0 and player:GetProperty(EXTENSIONS) == nil then
+            player:SetProperty(DURATION, AtMajorWar(player) and math.min(duration, 3) or 0)
+            player:SetProperty(EXTENSIONS, math.min(MAX_EXTENSIONS, duration - 1))
         end
+        Sync(player)
     end
 end
-
-function OnUnitKilledInCombat(killedPlayerID, killedUnitID, victoriousPlayerID, victoriousUnitID)
-    debugPrint("OnUnitKilledInCombat - Unit killed in combat. Victorious Player ID:", victoriousPlayerID, "Defeated Player ID:", killedPlayerID, "Unit ID:", victoriousUnitID)
-    if PlayerHasBurningEye(victoriousPlayerID) and affectedPlayers[victoriousPlayerID] then
-        debugPrint("OnUnitKilledInCombat - Burning Eye player won the combat. Extending duration. Player ID:", victoriousPlayerID)
-        affectedPlayers[victoriousPlayerID] = affectedPlayers[victoriousPlayerID] + 1
-        ExposedMembers.BRS_Table.SendBurningEyeNotification(victoriousPlayerID, BURNING_EYE_BONUS_STRENGTH, BURNING_EYE_BONUS_MOVEMENT, affectedPlayers[victoriousPlayerID])
-    else
-        debugPrint("OnUnitKilledInCombat - No Burning Eye effect involved in this combat.")
-    end
-end
-
-function ApplyBurningEye(playerID)
-    debugPrint("ApplyBurningEye - Applying Burning Eye to Player ID:", playerID)
-    local player = Players[playerID]
-    for i, unit in player:GetUnits():Members() do
-        debugPrint("ApplyBurningEye - Applying Burning Eye bonuses to Unit. Unit Index:", i)
-        unit:SetProperty('BURNING_EYE_COMBAT', BURNING_EYE_BONUS_STRENGTH)
-        unit:SetProperty('BURNING_EYE_MOVEMENT', BURNING_EYE_BONUS_MOVEMENT)
-    end
-end
-
-function RevertBurningEye(playerID)
-    debugPrint("RevertBurningEye - Reverting Burning Eye for Player ID:", playerID)
-    local player = Players[playerID]
-    for i, unit in player:GetUnits():Members() do
-        debugPrint("RevertBurningEye - Removing Burning Eye bonuses from Unit. Unit Index:", i)
-        unit:SetProperty('BURNING_EYE_COMBAT', 0)
-        unit:SetProperty('BURNING_EYE_MOVEMENT', 0)
-    end
-end
-
-Events.DiplomacyDeclareWar.Add(OnDiplomacyDeclareWar)
-Events.TurnBegin.Add(OnTurnBegin)
-Events.UnitKilledInCombat.Add(OnUnitKilledInCombat)

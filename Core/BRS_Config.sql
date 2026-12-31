@@ -1,24 +1,24 @@
--- Skynet_Lite_Config
+-- Black Rock Shooter setup roster and unique items.
 -- Author: Sanakan
 -- DateCreated: 2/15/2023 9:13:42 PM
 --------------------------------------------------------------
-INSERT INTO Players	
-		(Domain, 
-		CivilizationType, 
-		Portrait, 
-		PortraitBackground, 
-		LeaderType, 
-		LeaderName, 
-		LeaderIcon, 
-		LeaderAbilityName,	
-		LeaderAbilityDescription, 
-		LeaderAbilityIcon, 
-		CivilizationName, 
-		CivilizationIcon, 
-		CivilizationAbilityName, 
-		CivilizationAbilityDescription, 
+INSERT INTO Players
+		(Domain,
+		CivilizationType,
+		Portrait,
+		PortraitBackground,
+		LeaderType,
+		LeaderName,
+		LeaderIcon,
+		LeaderAbilityName,
+		LeaderAbilityDescription,
+		LeaderAbilityIcon,
+		CivilizationName,
+		CivilizationIcon,
+		CivilizationAbilityName,
+		CivilizationAbilityDescription,
 		CivilizationAbilityIcon)
-		-------------------------------------------------------------- VANILLA
+		-- Vanilla.
 VALUES	('Players:StandardPlayers', -- Domain
 		'CIVILIZATION_SGA_BRS', -- CivilizationType
 		'LEADER_SGA_BRS_SELECT', -- Portrait
@@ -27,14 +27,14 @@ VALUES	('Players:StandardPlayers', -- Domain
 		'LOC_LEADER_SGA_BRS_NAME', -- LeaderName
 		'ICON_LEADER_SGA_BRS', -- LeaderIcon
 		'LOC_TRAIT_SGA_LEADER_BRS_BURNING_EYE_NAME', -- LeaderAbilityName
-		'LOC_TRAIT_SGA_LEADER_BRS_BURNING_EYE_DESCRIPTION',	-- LeaderAbilityDescription
+		'LOC_TRAIT_SGA_LEADER_BRS_BURNING_EYE_DESCRIPTION', -- LeaderAbilityDescription
 		'ICON_LEADER_SGA_BRS', -- LeaderAbilityIcon
 		'LOC_CIVILIZATION_SGA_BRS_NAME', -- CivilizationName
 		'ICON_CIVILIZATION_SGA_BRS', -- CivilizationIcon
 		'LOC_TRAIT_CIVILIZATION_SGA_BRS_TWO_WORLDS_NAME', -- CivilizationAbilityName
 		'LOC_TRAIT_CIVILIZATION_SGA_BRS_TWO_WORLDS_DESCRIPTION', -- CivilizationAbilityDescription
 		'ICON_CIVILIZATION_SGA_BRS'), -- CivilizationAbilityIcon
-		-------------------------------------------------------------- RISE AND FALL
+		-- Rise and fall.
 		('Players:Expansion1_Players', -- Domain
 		'CIVILIZATION_SGA_BRS', -- CivilizationType
 		'LEADER_SGA_BRS_SELECT', -- Portrait
@@ -43,14 +43,14 @@ VALUES	('Players:StandardPlayers', -- Domain
 		'LOC_LEADER_SGA_BRS_NAME', -- LeaderName
 		'ICON_LEADER_SGA_BRS', -- LeaderIcon
 		'LOC_TRAIT_SGA_LEADER_BRS_BURNING_EYE_NAME', -- LeaderAbilityName
-		'LOC_TRAIT_SGA_LEADER_BRS_BURNING_EYE_DESCRIPTION',	-- LeaderAbilityDescription
+		'LOC_TRAIT_SGA_LEADER_BRS_BURNING_EYE_DESCRIPTION', -- LeaderAbilityDescription
 		'ICON_LEADER_SGA_BRS', -- LeaderAbilityIcon
 		'LOC_CIVILIZATION_SGA_BRS_NAME', -- CivilizationName
 		'ICON_CIVILIZATION_SGA_BRS', -- CivilizationIcon
 		'LOC_TRAIT_CIVILIZATION_SGA_BRS_TWO_WORLDS_NAME', -- CivilizationAbilityName
 		'LOC_TRAIT_CIVILIZATION_SGA_BRS_TWO_WORLDS_DESCRIPTION', -- CivilizationAbilityDescription
 		'ICON_CIVILIZATION_SGA_BRS'), -- CivilizationAbilityIcon
-		-------------------------------------------------------------- GATHERING STORM
+		-- Gathering Storm.
 		('Players:Expansion2_Players', -- Domain
 		'CIVILIZATION_SGA_BRS', -- CivilizationType
 		'LEADER_SGA_BRS_SELECT', -- Portrait
@@ -59,7 +59,7 @@ VALUES	('Players:StandardPlayers', -- Domain
 		'LOC_LEADER_SGA_BRS_NAME', -- LeaderName
 		'ICON_LEADER_SGA_BRS', -- LeaderIcon
 		'LOC_TRAIT_SGA_LEADER_BRS_BURNING_EYE_NAME', -- LeaderAbilityName
-		'LOC_TRAIT_SGA_LEADER_BRS_BURNING_EYE_DESCRIPTION',	-- LeaderAbilityDescription
+		'LOC_TRAIT_SGA_LEADER_BRS_BURNING_EYE_DESCRIPTION', -- LeaderAbilityDescription
 		'ICON_LEADER_SGA_BRS', -- LeaderAbilityIcon
 		'LOC_CIVILIZATION_SGA_BRS_NAME', -- CivilizationName
 		'ICON_CIVILIZATION_SGA_BRS', -- CivilizationIcon
@@ -67,16 +67,16 @@ VALUES	('Players:StandardPlayers', -- Domain
 		'LOC_TRAIT_CIVILIZATION_SGA_BRS_TWO_WORLDS_DESCRIPTION', -- CivilizationAbilityDescription
 		'ICON_CIVILIZATION_SGA_BRS'); -- CivilizationAbilityIcon
 
-INSERT INTO PlayerItems	
+INSERT INTO PlayerItems
 		(Domain,
-		CivilizationType, 
-		LeaderType,	
-		Type, 
-		Icon, 
-		Name, 
-		Description, 
+		CivilizationType,
+		LeaderType,
+		Type,
+		Icon,
+		Name,
+		Description,
 		SortIndex)
-		-------------------------------------------------------------- VANILLA
+		-- Vanilla.
 VALUES	('Players:StandardPlayers', -- Domain
 		'CIVILIZATION_SGA_BRS', -- CivilizationType
 		'LEADER_SGA_BRS', -- LeaderType
@@ -94,7 +94,7 @@ VALUES	('Players:StandardPlayers', -- Domain
 		'LOC_UNIT_SGA_BRS_BRI_NAME', -- Name
 		'LOC_SGA_BRS_BRI_DESCRIPTION', -- Description
 		2), -- SortIndex
-		-------------------------------------------------------------- RISE AND FALL
+		-- Rise and fall.
 		('Players:Expansion1_Players', -- Domain
 		'CIVILIZATION_SGA_BRS', -- CivilizationType
 		'LEADER_SGA_BRS', -- LeaderType
@@ -112,7 +112,7 @@ VALUES	('Players:StandardPlayers', -- Domain
 		'LOC_UNIT_SGA_BRS_BRI_NAME', -- Name
 		'LOC_SGA_BRS_BRI_DESCRIPTION', -- Description
 		2), -- SortIndex
-		-------------------------------------------------------------- GATHERING STORM
+		-- Gathering Storm.
 		('Players:Expansion2_Players', -- Domain
 		'CIVILIZATION_SGA_BRS', -- CivilizationType
 		'LEADER_SGA_BRS', -- LeaderType

@@ -1,3 +1,4 @@
+ExposedMembers.BRS_Table = ExposedMembers.BRS_Table or {}
 -- BRS_Notifications
 -- Author: Sanakan
 -- DateCreated: 1/14/2024 10:41:46 PM
@@ -10,12 +11,13 @@ function CreateBRSNotificationData(playerID, message, summary, icon)
     local notificationData = {}
     notificationData.Message = message
     notificationData.Summary = summary
-    notificationData.Icon = icon -- only way for custom icon to appear
-    notificationData.AlwaysUnique = true  -- this ensures each notification is treated as unique
+    notificationData.Icon = icon -- Only way for custom icon to appear.
+    notificationData.AlwaysUnique = true -- This ensures each notification is treated as unique.
     return notificationData
 end
 
 function SendBurningEyeNotification(playerID, nBURNING_EYE_BONUS_STRENGTH, nBURNING_EYE_BONUS_MOVEMENT, keyValue)
+    if not Locale or not NotificationManager then return end
 	local message = Locale.Lookup("LOC_NOTIFICATION_BURNING_EYE_TITLE")
     local summary = Locale.Lookup("LOC_NOTIFICATION_BURNING_EYE_MESSAGE", nBURNING_EYE_BONUS_STRENGTH, nBURNING_EYE_BONUS_MOVEMENT, keyValue)
     local notificationData = CreateBRSNotificationData(playerID, message, summary, "ICON_NOTIFICATION_BURNING_EYE")
@@ -23,6 +25,7 @@ function SendBurningEyeNotification(playerID, nBURNING_EYE_BONUS_STRENGTH, nBURN
 end
 
 function SendTwoWorldsNotification(playerID, iBonusAmount)
+    if not Locale or not NotificationManager then return end
 	local message = Locale.Lookup("LOC_NOTIFICATION_TWO_WORLDS_TITLE")
     local summary = Locale.Lookup("LOC_NOTIFICATION_TWO_WORLDS_MESSAGE", iBonusAmount)
     local notificationData = CreateBRSNotificationData(playerID, message, summary, "ICON_NOTIFICATION_TWO_WORLDS")

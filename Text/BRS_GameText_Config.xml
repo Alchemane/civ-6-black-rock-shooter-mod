@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
 	<LocalizedText>
-		<!--CIVILIZATION-->
+		<!-- Civilization. -->
 		<Row Tag="LOC_CIVILIZATION_SGA_BRS_NAME" Language="en_US">
 			<Text>Black Rock Shooter</Text>
 		</Row>
@@ -14,7 +14,7 @@
 		<Row Tag="LOC_CIVILIZATION_SGA_BRS_DESCRIPTION_SGA_CIVILIZATION" Language="en_US">
 			<Text>Black Rock Shooter</Text>
 		</Row>
-		<!--Pedia-->
+		<!-- Pedia -->
 		<Row Tag="LOC_CIVINFO_SGA_BRS_LOCATION" Language="en_US">
 			<Text>Otherworld</Text>
 		</Row>
@@ -28,21 +28,9 @@
 			<Text>Unknown</Text>
 		</Row>
 		<Row Tag="LOC_PEDIA_CIVILIZATIONS_PAGE_CIVILIZATION_SGA_BRS_CHAPTER_HISTORY_PARA_1" Language="en_US">
-			<Text>Unknown</Text>
+			<Text>Black Rock Shooter’s civilization spans two worlds. Its cities can develop on their own terms or build an Otherworldly Nexus to draw on the power beyond it. Opening a Nexus can also bring something hostile through.</Text>
 		</Row>
-		<Row Tag="LOC_PEDIA_CIVILIZATIONS_PAGE_CIVILIZATION_SGA_BRS_CHAPTER_HISTORY_PARA_2" Language="en_US">
-			<Text>Unknown</Text>
-		</Row>
-		<Row Tag="LOC_PEDIA_CIVILIZATIONS_PAGE_CIVILIZATION_SGA_BRS_CHAPTER_HISTORY_PARA_3" Language="en_US">
-			<Text>Unknown</Text>
-		</Row>
-		<Row Tag="LOC_PEDIA_CIVILIZATIONS_PAGE_CIVILIZATION_SGA_BRS_CHAPTER_HISTORY_PARA_4" Language="en_US">
-			<Text>Unknown</Text>
-		</Row>
-		<Row Tag="LOC_PEDIA_CIVILIZATIONS_PAGE_CIVILIZATION_SGA_BRS_CHAPTER_HISTORY_PARA_5" Language="en_US">
-			<Text>Unknown</Text>
-		</Row>
-		<!--Cities-->
+		<!-- Cities -->
 		<Row Tag="LOC_CITY_NAME_SGA_BRS_1" Language="en_US">
 			<Text>Hollow World</Text>
 		</Row>
@@ -118,7 +106,22 @@
 		<Row Tag="LOC_CITY_NAME_SGA_BRS_25" Language="en_US">
 			<Text>Otherworld</Text>
 		</Row>
-		<!--CITIZENS-->
+		<Row Tag="LOC_CITY_NAME_SGA_BRS_26" Language="en_US">
+			<Text>Niigata</Text>
+		</Row>
+		<Row Tag="LOC_CITY_NAME_SGA_BRS_27" Language="en_US">
+			<Text>Shizuoka</Text>
+		</Row>
+		<Row Tag="LOC_CITY_NAME_SGA_BRS_28" Language="en_US">
+			<Text>Okayama</Text>
+		</Row>
+		<Row Tag="LOC_CITY_NAME_SGA_BRS_29" Language="en_US">
+			<Text>Morioka</Text>
+		</Row>
+		<Row Tag="LOC_CITY_NAME_SGA_BRS_30" Language="en_US">
+			<Text>Takamatsu</Text>
+		</Row>
+		<!-- Citizens. -->
 		<Row Tag="LOC_CITIZEN_SGA_BRS_MALE_1" Language="en_US">
 			<Text>Some guy</Text>
 		</Row>
@@ -131,15 +134,15 @@
 		<Row Tag="LOC_CITIZEN_SGA_BRS_MODERN_FEMALE_1" Language="en_US">
 			<Text>Stella</Text>
 		</Row>
-		<!--LEADER-->
+		<!-- Leader. -->
 		<Row Tag="LOC_LEADER_SGA_BRS_NAME" Language="en_US">
 			<Text>Black Rock Shooter</Text>
 		</Row>
-		<!--DOM-->
+		<!-- Dom. -->
 		<Row Tag="LOC_LOADING_INFO_LEADER_SGA_BRS" Language="en_US">
 			<Text>Black Rock Shooter, guardian of a world shrouded in mystery, your strength is a beacon in the darkness. Will you harness the power of the unknown to lead your people to greatness?</Text>
 		</Row>
-		<!--CIVILOPDEIA-->
+		<!-- Civilopdeia. -->
 		<Row Tag="LOC_PEDIA_LEADERS_PAGE_LEADER_SGA_BRS_TITLE" Language="en_US">
 			<Text>Black Rock Shooter</Text>
 		</Row>
@@ -150,7 +153,7 @@
 			<Text>I'm going to keep fighting. I have to embrace these wounds, this pain. Because my fight won't end... until my world does.</Text>
 		</Row>
 		<Row Tag="LOC_PEDIA_LEADERS_PAGE_LEADER_SGA_BRS_CHAPTER_HISTORY_PARA_1" Language="en_US">
-			<Text>Unkown</Text>
+			<Text>Black Rock Shooter is a quiet fighter marked by the blue flame in her left eye. In this civilization, she draws on the Otherworld to defend those who stand with her.</Text>
 		</Row>
 	</LocalizedText>
 </GameData>

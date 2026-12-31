@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Skynet_GameText_Traits -->
+<!-- Black Rock Shooter trait text. -->
 <!-- Author: Safeguard -->
 <!-- DateCreated: 3/31/2023 8:50:35 PM -->
 <GameData>
 	<LocalizedText>
-		<!--LEADER TRAIT-->
+		<!-- Leader trait. -->
 		<Row Tag="LOC_TRAIT_SGA_LEADER_BRS_BURNING_EYE_NAME" Language="en_US">
 			<Text>Burning Eye</Text>
 		</Row>
 		<Row Tag="LOC_TRAIT_SGA_LEADER_BRS_BURNING_EYE_DESCRIPTION" Language="en_US">
-			<Text>The Black Rock Shooter's Burning Eye ability is activated on the turn she engages in war, which provides +10 [ICON_Strength] Combat Strength and +1 [ICON_Movement] Movement to all [ICON_Unit] units, and lasts 1 [ICON_Turn] Turn. For every enemy [ICON_Unit] Unit killed, the Burning Eye ability is incremented by +1 [ICON_Turn] Turn.</Text>
+			<Text>Entering a war with a major civilization gives your combat units +5 [ICON_Strength] Combat Strength and +1 [ICON_Movement] Movement until the start of your next turn. While active, defeating an enemy major civilization’s unit adds 1 turn, up to 2 extra turns per activation. The bonus ends when all your wars with major civilizations end.</Text>
 		</Row>
-		<!--NOTIFICATION-->
+		<!-- Notification. -->
 		<Row Tag="LOC_NOTIFICATION_BURNING_EYE_TITLE" Language="en_US">
 			<Text>Burning Eye active ability</Text>
 		</Row>
 		<Row Tag="LOC_NOTIFICATION_BURNING_EYE_MESSAGE" Language="en_US">
-			<Text>Your units gain +{1_Amount} [ICON_Strength] Combat Strength and +{2_Amount} [ICON_Movement] Movement boosts for {3_Amount} [ICON_Turn] Turns.</Text>
+			<Text>Your combat units have +{1_Amount} [ICON_Strength] Combat Strength and +{2_Amount} [ICON_Movement] Movement. Turns remaining: {3_Amount}.</Text>
 		</Row>
 		<Row Tag="LOC_NOTIFICATION_TWO_WORLDS_TITLE" Language="en_US">
 			<Text>Two Worlds passive ability</Text>
@@ -24,86 +24,86 @@
 		<Row Tag="LOC_NOTIFICATION_TWO_WORLDS_MESSAGE" Language="en_US">
 			<Text>Your military [ICON_Unit] units in enemy territory are receiving a +{1_Amount} [ICON_Strength] Combat Strength bonus this turn.</Text>
 		</Row>
-		<!--CIVILIZATION TRAIT-->
+		<!-- Civilization trait. -->
 		<Row Tag="LOC_TRAIT_CIVILIZATION_SGA_BRS_TWO_WORLDS_NAME" Language="en_US">
 			<Text>Two Worlds</Text>
 		</Row>
 		<Row Tag="LOC_TRAIT_CIVILIZATION_SGA_BRS_TWO_WORLDS_DESCRIPTION" Language="en_US">
-			<Text>Military [ICON_Unit] Units in enemy territories gain a [ICON_Strength] Combat bonus equal to the number of military [ICON_Unit] Units in the Black Rock Shooter's territory. Gain +20% [ICON_Science] Science, [ICON_Production] Production, and [ICON_Gold] Gold to each city with an Otherworldly Nexus [ICON_DISTRICT_SGA_BRS_OTHERWORLDLY_NEXUS] District, and +20% [ICON_Culture] Culture, [ICON_Food] Food, [ICON_Faith] Faith to each city without.</Text>
+			<Text>Your combat units in enemy territory gain +1 [ICON_Strength] Combat Strength per friendly combat unit in your territory, up to +5. Cities with a functioning Otherworldly Nexus gain +10% [ICON_Science] Science, [ICON_Production] Production and [ICON_Gold] Gold. Other cities gain +10% [ICON_Culture] Culture, [ICON_Food] Food and [ICON_Faith] Faith.</Text>
 		</Row>
-		<!--DISTRICTS-->
-		<!--OTHWERWORLDLY NEXUS-->
+		<!-- Districts. -->
+		<!-- Othwerworldly nexus. -->
 		<Row Tag="LOC_DISTRICT_SGA_BRS_OTHERWORLDLY_NEXUS_NAME" Language="en_US">
 			<Text>Otherworldly Nexus</Text>
 		</Row>
 		<Row Tag="LOC_DISTRICT_SGA_BRS_OTHERWORLDLY_NEXUS_DESCRIPTION" Language="en_US">
-			<Text>A new and unique Black Rock district which comes as a prerequisite to the Black Rock Infantry unit and the otherworldly bonus [ICON_Science][ICON_Production][ICON_Gold] Yields for the Two Worlds Civilization Trait. Provides various adjacency bonuses. Otherworldly [ICON_Barbarian] Barbarians spawn from the Otherworld when the Black Rock Shooter engages in war and upon district construction completion. Barbarian units spawn randomly by unit class from a table of the strongest [ICON_Unit] units previously trained by the player.</Text>
+			<Text>Unlocks Black Rock Infantry in this city and switches it to the Otherworld yields from Two Worlds while the Nexus is functioning. On completion, a hostile [ICON_Barbarian] Barbarian may appear on a free, passable adjacent land tile. Entering war with a major civilization can trigger one more encounter per turn across all your functioning Nexuses. The unit is drawn from the strongest Barbarian-eligible land units you have fielded in each promotion class. If none qualify, a Warrior appears.</Text>
 		</Row>
-		<!--ADJACENCIES-->
-		<!--OTHERWORLDLY NEXUS-->
+		<!-- Adjacencies. -->
+		<!-- Otherworldly nexus. -->
 		<Row Tag="LOC_DISTRICT_OTHERWORLDLY_NEXUS_SCIENCE_ADJACENCY_DESCRIPTION" Language="en_US">
-			<Text>+3 [ICON_Science] Science adjacency bonus from Otherworldly Nexus district.</Text>
+			<Text>+2 [ICON_Science] Science from an adjacent Otherworldly Nexus.</Text>
 		</Row>
 		<Row Tag="LOC_DISTRICT_OTHERWORLDLY_NEXUS_CULTURE_ADJACENCY_DESCRIPTION" Language="en_US">
-			<Text>+3 [ICON_Culture] Culture adjacency bonus from Otherworldly Nexus district.</Text>
+			<Text>+2 [ICON_Culture] Culture from an adjacent Otherworldly Nexus.</Text>
 		</Row>
 		<Row Tag="LOC_DISTRICT_OTHERWORLDLY_NEXUS_NEGATIVE_GOLD_ADJACENCY_DESCRIPTION" Language="en_US">
 			<Text>-2 [ICON_Gold] Gold adjacency bonus from Otherworldly Nexus district.</Text>
 		</Row>
-		<!--AQUEDUCT-->
+		<!-- Aqueduct. -->
 		<Row Tag="LOC_DISTRICT_AQUEDUCT_FOOD_ADJACENCY_DESCRIPTION" Language="en_US">
 			<Text>+2 [ICON_Food] Food adjacency bonus from Aqueduct district.</Text>
 		</Row>
-		<!--CAMPUS-->
+		<!-- Campus. -->
 		<Row Tag="LOC_DISTRICT_CAMPUS_SCIENCE_ADJACENCY_DESCRIPTION" Language="en_US">
 			<Text>+2 [ICON_Science] Science adjacency bonus from Campus district.</Text>
 		</Row>
-		<!--HOLY SITE-->
+		<!-- Holy site. -->
 		<Row Tag="LOC_DISTRICT_HOLY_SITE_FAITH_ADJACENCY_DESCRIPTION" Language="en_US">
 			<Text>+2 [ICON_Faith] Faith adjacency bonus from Holy Site district.</Text>
 		</Row>
-		<!--COMMERCIAL HUB-->
+		<!-- Commercial hub. -->
 		<Row Tag="LOC_DISTRICT_COMMERCIAL_HUB_GOLD_ADJACENCY_DESCRIPTION" Language="en_US">
 			<Text>+2 [ICON_Gold] Gold adjacency bonus from Commercial Hub district.</Text>
 		</Row>
-		<!--INDUSTRIAL ZONE-->
+		<!-- Industrial zone. -->
 		<Row Tag="LOC_DISTRICT_INDUSTRIAL_ZONE_PRODUCTION_ADJACENCY_DESCRIPTION" Language="en_US">
 			<Text>+2 [ICON_Production] Production adjacency bonus from Industrial Zone district.</Text>
 		</Row>
-		<!--THEATER-->
+		<!-- Theater. -->
 		<Row Tag="LOC_DISTRICT_THEATER_CULTURE_ADJACENCY_DESCRIPTION" Language="en_US">
 			<Text>+2 [ICON_Culture] Culture adjacency bonus from Theater district.</Text>
 		</Row>
-		<!--HARBOR-->
+		<!-- Harbor. -->
 		<Row Tag="LOC_DISTRICT_HARBOR_GOLD_ADJACENCY_DESCRIPTION" Language="en_US">
 			<Text>+1 [ICON_Gold] Gold adjacency bonus from Harbor district.</Text>
 		</Row>
 		<Row Tag="LOC_DISTRICT_HARBOR_FOOD_ADJACENCY_DESCRIPTION" Language="en_US">
 			<Text>+1 [ICON_Food] Food adjacency bonus from Harbor district.</Text>
 		</Row>
-		<!--Encampment-->
+		<!-- Encampment -->
 		<Row Tag="LOC_DISTRICT_ENCAMPMENT_PRODUCTION_ADJACENCY_DESCRIPTION" Language="en_US">
 			<Text>+1 [ICON_Production] Production adjacency bonus from Encampment district.</Text>
 		</Row>
 		<Row Tag="LOC_DISTRICT_ENCAMPMENT_GOLD_ADJACENCY_DESCRIPTION" Language="en_US">
 			<Text>+1 [ICON_Gold] Gold adjacency bonus from Encampment district.</Text>
 		</Row>
-		<!--UNITS-->
-		<!--BRI-->
+		<!-- Units. -->
+		<!-- Bri. -->
 		<Row Tag="LOC_UNIT_SGA_BRS_BRI_NAME" Language="en_US">
 			<Text>Black Rock Infantry</Text>
 		</Row>
 		<Row Tag="LOC_SGA_BRS_BRI_DESCRIPTION" Language="en_US">
-			<Text>A unique Black Rock unit which replaces the Mechanized Infantry unit, and has a unique Black Rock promotion tree. Requires the [ICON_DISTRICT_SGA_BRS_OTHERWORLDLY_NEXUS] Otherworldly Nexus district.</Text>
+			<Text>Ranged replacement for Mechanized Infantry. Has a unique promotion tree with defensive bonuses at home and mobility and healing in enemy territory. Requires an Otherworldly Nexus in the city.</Text>
 		</Row>
-		<!--UNIT PROMOTIONS AND ABILITIES-->
-		<!--PROMOTIONS-->
-		<!--PROMOTION CLASSES-->
+		<!-- Unit promotions and abilities. -->
+		<!-- Promotions. -->
+		<!-- Promotion classes. -->
 		<Row Tag="PROMOTION_CLASS_SGA_BRS_BLACK_ROCK_INFANTRY_NAME" Language="en_US">
 			<Text>Black Rock</Text>
 		</Row>
-		<!--UNIT PROMOTIONS-->
-		<!--HUNTER KILLER PROMOTIONS-->
+		<!-- Unit promotions. -->
+		<!-- Hunter killer promotions. -->
 		<Row Tag="LOC_PROMOTION_SGA_BRS_BRI_COMBAT_NAME" Language="en_US">
 			<Text>Homeland Defense</Text>
 		</Row>
@@ -126,7 +126,7 @@
 			<Text>Heal per turn</Text>
 		</Row>
 		<Row Tag="LOC_PROMOTION_SGA_BRS_BRI_HEAL_PER_TURN_DESCRIPTION" Language="en_US">
-			<Text>Heal 25 HP per turn when in home territory.</Text>
+			<Text>Heal 10 additional HP per turn in your territory.</Text>
 		</Row>
 		<Row Tag="LOC_PROMOTION_SGA_BRS_BRI_MOVEMENT_NAME" Language="en_US">
 			<Text>Movement</Text>
@@ -138,9 +138,9 @@
 			<Text>Heal in combat</Text>
 		</Row>
 		<Row Tag="LOC_PROMOTION_SGA_BRS_BRI_HEAL_IN_COMBAT_DESCRIPTION" Language="en_US">
-			<Text>+50 HP after killing an enemy unit in enemy territory.</Text>
+			<Text>Heal 20 HP after defeating an enemy unit in enemy territory.</Text>
 		</Row>
-		<!--MODIFIER STRINGS-->
+		<!-- Modifier strings. -->
 		<Row Tag="LOC_BRI_COMBAT_DESCRIPTION" Language="en_US">
 			<Text>+3 from Black Rock Combat promotion.</Text>
 		</Row>
@@ -167,6 +167,9 @@
 		</Row>
 		<Row Tag="LOC_TRAIT_MODIFIER_GOLD_DESCRIPTION" Language="en_US">
 			<Text>+{1_Amount} from Otherworldly Nexus.</Text>
+		</Row>
+		<Row Tag="LOC_DISTRICT_SPACEPORT_SCIENCE_ADJACENCY_DESCRIPTION" Language="en_US">
+			<Text>+1 [ICON_Science] Science from an adjacent Spaceport.</Text>
 		</Row>
 	</LocalizedText>
 </GameData>
