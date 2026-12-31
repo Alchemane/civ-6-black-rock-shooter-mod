@@ -1,0 +1,281 @@
+<?xml version='1.0' encoding='utf-8'?>
+<GameData>
+	<LocalizedText>
+		<Row Tag="LOC_DIPLO_FIRST_MEET_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Black Rock Shooter. If you came to fight, say so.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_FIRST_MEET_VISIT_RECIPIENT_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>See for yourself.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_FIRST_MEET_NEAR_INITIATOR_POSITIVE_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>I will come.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_FIRST_MEET_NO_MANS_INFO_EXCHANGE_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Exchange?</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_GREETING_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>I’m listening.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_ACCEPT_DELEGATION_FROM_HUMAN_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Accepted.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_REJECT_DELEGATION_FROM_HUMAN_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Not now.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_DELEGATION_FROM_AI_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>My people carry supplies. Let them through.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_ACCEPT_OPEN_BORDERS_FROM_HUMAN_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Agreed.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_REJECT_OPEN_BORDERS_FROM_HUMAN_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>No.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_OPEN_BORDERS_FROM_AI_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>I need a path through your lands. No one needs to get hurt.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_ACCEPT_DECLARE_FRIEND_FROM_HUMAN_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Friendship... accepted.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_REJECT_DECLARE_FRIEND_FROM_HUMAN_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Not now.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_DECLARE_FRIEND_FROM_AI_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>You kept your word. I would stand beside you.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_ACCEPT_DECLARE_FRIEND_FROM_AI_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Thank you.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_REJECT_DECLARE_FRIEND_FROM_AI_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Hmm...</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_MAKE_ALLIANCE_FROM_AI_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>We face the same enemy. We should face them together.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_KUDO_EXIT_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Good.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_EXIT_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Careful.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_TOO_MANY_TROOPS_NEAR_ME_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Explain.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_ACCEPT_MAKE_DEAL_FROM_AI_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Agreed.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_REJECT_MAKE_DEAL_FROM_AI_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>No deal.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_DENOUNCE_FROM_HUMAN_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>So be it.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_DENOUNCE_FROM_AI_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>I have seen what you do to people. I will not look away.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_DECLARE_WAR_FROM_HUMAN_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Then I’ll stop you here.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_DECLARE_WAR_FROM_AI_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>I won’t let you hurt anyone else.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_MAKE_PEACE_AI_ACCEPT_DEAL_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Agreed.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_MAKE_PEACE_AI_REFUSE_DEAL_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Not yet.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_MAKE_PEACE_FROM_AI_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Truce?</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_DEFEAT_FROM_AI_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>I can’t hold on... Not this time.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_DEFEAT_FROM_HUMAN_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>[LOC_DIPLO_DEFEAT_FROM_AI_LEADER_SGA_BRS_ANY]</Text>
+		</Row>
+		<Row Tag="LOC_AGENDA_BRS_NAME" Language="en_US">
+			<Text>Eternal Blue Flame</Text>
+		</Row>
+		<Row Tag="LOC_AGENDA_BRS_DESCRIPTION" Language="en_US">
+			<Text>Remembers who stood beside her and who turned against her. Respects leaders with strong armies.</Text>
+		</Row>
+		<Row Tag="LOC_TRAIT_AGENDA_SGA_BRS_UNIQUE_AGENDA_NAME" Language="en_US">
+			<Text>Eternal Blue Flame</Text>
+		</Row>
+		<Row Tag="LOC_TRAIT_AGENDA_SGA_BRS_UNIQUE_AGENDA_DESCRIPTION" Language="en_US">
+			<Text>Remembers enemies and friends. Respects military strength.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_BRS_PLAYER_FRIEND_DENOUNCED" Language="en_US">
+			<Text>Unwise...</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_BRS_PLAYER_FRIEND_DENOUNCED_DESCRIPTION" Language="en_US">
+			<Text>You have denounced a friend of Black Rock Shooter.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_BRS_HIGH_STANDING_ARMY" Language="en_US">
+			<Text>...</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_BRS_HIGH_STANDING_ARMY_DESCRIPTION" Language="en_US">
+			<Text>Your strong military presence has earned Black Rock Shooter's respect.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_BRS_WITH_SHIELD_OR_ON_IT" Language="en_US">
+			<Text>...</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_BRS_WITH_SHIELD_OR_ON_IT_DESCRIPTION" Language="en_US">
+			<Text>Your decision to yield rather than fight has not gone unnoticed by Black Rock Shooter.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_KUDO_BRS_NOT_WARMONGER" Language="en_US">
+			<Text>...</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_KUDO_BRS_NOT_WARMONGER_DESCRIPTION" Language="en_US">
+			<Text>Black Rock Shooter values your peaceful stance in global affairs.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_KUDO_BRS_WARMONGER" Language="en_US">
+			<Text>...</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_KUDO_BRS_WARMONGER_DESCRIPTION" Language="en_US">
+			<Text>Black Rock Shooter doesn't know whether to view you as an adversary, or a strong ally.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_BRS_REMEMBER_WAR" Language="en_US">
+			<Text>Unforgivable...</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_BRS_REMEMBER_WAR_DESCRIPTION" Language="en_US">
+			<Text>Black Rock Shooter remembers your transgressions and sees you as a potential threat forever.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_KUDO_BRS_REMEMBER_FRIEND" Language="en_US">
+			<Text>I remember who stood beside me.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_KUDO_BRS_REMEMBER_FRIEND_DESCRIPTION" Language="en_US">
+			<Text>Black Rock Shooter remembers your friendship.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_ACCEPT_DELEGATION_FROM_AI_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Agreed. I’ll keep my word.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_REJECT_DELEGATION_FROM_AI_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>No. Not this time.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_EMBASSY_FROM_AI_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>A place for my people in your capital. So we can reach each other.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_ACCEPT_EMBASSY_FROM_HUMAN_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Agreed. I’ll keep my word.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_REJECT_EMBASSY_FROM_HUMAN_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>No. Not this time.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_ACCEPT_EMBASSY_FROM_AI_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Agreed. I’ll keep my word.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_REJECT_EMBASSY_FROM_AI_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>No. Not this time.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_ACCEPT_MAKE_ALLIANCE_FROM_AI_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Agreed. I’ll keep my word.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_REJECT_MAKE_ALLIANCE_FROM_AI_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>No. Not this time.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_ACCEPT_MAKE_PEACE_FROM_AI_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Agreed. I’ll keep my word.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_REJECT_MAKE_PEACE_FROM_AI_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>No. Not this time.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_ACCEPT_OPEN_BORDERS_FROM_AI_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Agreed. I’ll keep my word.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_REJECT_OPEN_BORDERS_FROM_AI_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>No. Not this time.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_AI_ACCEPT_DEMAND_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Take it. This is not worth another grave.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_AI_REFUSE_DEMAND_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>You will have to do better than threats.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_HUMAN_ACCEPT_DEMAND_FROM_AI_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Good. No one has to fight over this.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_HUMAN_REFUSE_DEMAND_FROM_AI_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>I heard you. Remember that I asked first.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_MAKE_DEAL_AI_ACCEPT_DEAL_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>These terms will do.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_MAKE_DEAL_AI_ADJUST_DEAL_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Not quite. Change these terms.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_MAKE_DEAL_AI_REFUSE_DEAL_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>There is nothing here for my people.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_DONT_SETTLE_NEAR_ME_AI_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Give my people room. Build your cities elsewhere.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_DONT_SETTLE_NEAR_ME_AI_RESPONSE_POSITIVE_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>All right. I will stop.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_DONT_SETTLE_NEAR_ME_AI_RESPONSE_NEGATIVE_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>No. I have a reason to be there.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_DONT_SETTLE_NEAR_ME_HUMAN_RESPONSE_POSITIVE_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Then keep your promise.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_DONT_SETTLE_NEAR_ME_HUMAN_RESPONSE_NEGATIVE_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Then I will have to stop you myself.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_STOP_CONVERTING_MY_CITIES_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Let my people choose what they believe.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_STOP_CONVERTING_MY_CITIES_AI_RESPONSE_POSITIVE_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>All right. I will stop.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_STOP_CONVERTING_MY_CITIES_AI_RESPONSE_NEGATIVE_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>No. I have a reason to be there.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_STOP_CONVERTING_MY_CITIES_HUMAN_RESPONSE_POSITIVE_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Then keep your promise.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_STOP_CONVERTING_MY_CITIES_HUMAN_RESPONSE_NEGATIVE_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Then I will have to stop you myself.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_STOP_DIGGING_UP_ARTIFACTS_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Those ruins belong to us. Leave them alone.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_STOP_DIGGING_UP_ARTIFACTS_AI_RESPONSE_POSITIVE_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>All right. I will stop.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_STOP_DIGGING_UP_ARTIFACTS_AI_RESPONSE_NEGATIVE_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>No. I have a reason to be there.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_STOP_DIGGING_UP_ARTIFACTS_HUMAN_RESPONSE_POSITIVE_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Then keep your promise.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_STOP_DIGGING_UP_ARTIFACTS_HUMAN_RESPONSE_NEGATIVE_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Then I will have to stop you myself.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_STOP_SPYING_ON_ME_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Your spies are not welcome here. Call them back.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_STOP_SPYING_ON_ME_AI_RESPONSE_POSITIVE_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>All right. I will stop.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_STOP_SPYING_ON_ME_AI_RESPONSE_NEGATIVE_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>No. I have a reason to be there.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_STOP_SPYING_ON_ME_HUMAN_RESPONSE_POSITIVE_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Then keep your promise.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_STOP_SPYING_ON_ME_HUMAN_RESPONSE_NEGATIVE_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Then I will have to stop you myself.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_TOO_MANY_TROOPS_NEAR_ME_AI_RESPONSE_POSITIVE_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>All right. I will stop.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_TOO_MANY_TROOPS_NEAR_ME_AI_RESPONSE_NEGATIVE_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>No. I have a reason to be there.</Text>
+		</Row>
+		<Row Tag="LOC_DIPLO_WARNING_TOO_MANY_TROOPS_NEAR_ME_HUMAN_RESPONSE_POSITIVE_LEADER_SGA_BRS_ANY" Language="en_US">
+			<Text>Then keep your promise.</Text>
+		</Row>
+	</LocalizedText>
+</GameData>
