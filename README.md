@@ -1,7 +1,4 @@
 # Civilization VI - Black Rock Shooter
-
-Adds Black Rock Shooter as the leader of a new civilization. Choose which cities open a gateway to the Otherworld and how many troops to keep at home to strengthen the front line.
-
 ## Features
 
 - **Burning Eye** grants combat units +5 Combat Strength and +1 Movement when war begins with a major civilization. Defeating enemy units can extend the bonus by up to two turns.
